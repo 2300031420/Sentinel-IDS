@@ -1,4 +1,4 @@
-# Sentinel-IDS
+# 🛡️ Sentinel-IDS
 ### Intelligent Event-Driven Intrusion Detection and Security Monitoring System
 
 **Sentinel-IDS** is a distributed, event-driven Intrusion Detection and Security Monitoring System designed to identify, analyze, correlate, and monitor suspicious network and application activities in real time.
