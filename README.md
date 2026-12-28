@@ -1,147 +1,196 @@
 # 🛡️ Sentinel-IDS
 ### Intelligent Event-Driven Intrusion Detection and Security Monitoring System
 
-**Sentinel-IDS** is an intelligent, event-driven Intrusion Detection System (IDS) designed to monitor network and application activities, detect potential cyber threats, correlate security events across multiple detection layers, and provide centralized security monitoring through a distributed microservices architecture.
+**Sentinel-IDS** is a distributed, event-driven Intrusion Detection and Security Monitoring System designed to identify, analyze, correlate, and monitor suspicious network and application activities in real time.
 
-The system combines signature-based detection, behavioral analysis, cross-layer threat correlation, adaptive threat scoring, and evidence preservation to identify suspicious activities and support security incident investigation.
+The platform combines signature-based threat detection, behavioral analysis, cross-layer event correlation, adaptive threat scoring, and digital evidence preservation within a modular microservices architecture.
 
----
-
-## 🚀 Project Overview
-
-Traditional intrusion detection systems often analyze security events independently, making it difficult to identify coordinated attacks that generate multiple related signals across different system layers.
-
-Sentinel-IDS addresses this challenge through an event-driven architecture in which multiple specialized security services independently analyze incoming events and communicate their findings through a centralized event-processing pipeline.
-
-The system aims to provide:
-
-- Multi-layer security threat detection.
-- Real-time security event processing.
-- Cross-layer correlation of suspicious activities.
-- Adaptive threat assessment and scoring.
-- Centralized incident management.
-- Evidence preservation for security investigation.
-- Real-time security monitoring through a dashboard.
+By coordinating multiple independent detection services through a centralized event-processing pipeline, Sentinel-IDS aims to identify complex attack patterns that may remain undetected when individual security events are analyzed in isolation.
 
 ---
 
-## 🏗️ System Architecture
+## Overview
 
-Sentinel-IDS follows a distributed microservices architecture with independent services responsible for specific security operations.
+Modern applications face increasingly sophisticated security threats, including SQL injection, cross-site scripting, path traversal, command injection, and abnormal application behavior.
 
-### High-Level Architecture
+Traditional detection approaches frequently analyze security events independently, limiting their ability to recognize coordinated or multi-stage suspicious activities.
+
+Sentinel-IDS addresses this challenge through an event-driven security architecture that:
+
+- Collects and processes application security events.
+- Identifies known malicious patterns using signature-based detection.
+- Analyzes suspicious behavior through behavioral monitoring.
+- Correlates findings across multiple detection layers.
+- Calculates adaptive threat scores and severity levels.
+- Generates and manages centralized security incidents.
+- Preserves relevant evidence for forensic investigation.
+- Provides real-time security visibility through a monitoring dashboard.
+
+## Architecture
+
+Sentinel-IDS follows a distributed microservices architecture in which each service performs a specialized security function.
+
+Services communicate through Redis Streams, enabling asynchronous event processing and independent service execution.
+
+### High-Level System Architecture
 
 ```mermaid
 flowchart TD
-    A[Incoming Network and Application Traffic]
-    A --> B[API Gateway]
-    B --> C[Traffic Event Stream]
+    A["Network and Application Traffic"] --> B["API Gateway"]
+    B --> C["Event Ingestion Pipeline"]
 
-    C --> D[Event Service]
-    D --> E[Signature Detection Service]
-    D --> F[Behavior Analysis Service]
+    C --> D["Event Processing Service"]
 
-    E --> G[Cross-Layer Correlation]
+    D --> E["Signature Detection Service"]
+    D --> F["Behavior Analysis Service"]
+
+    E --> G["Cross-Layer Correlation Engine"]
     F --> G
 
-    G --> H[Threat Scoring Service]
-    H --> I[Incident Management Service]
+    G --> H["Adaptive Threat Scoring"]
 
-    I --> J[Evidence Preservation]
-    I --> K[Alert Service]
+    H --> I["Incident Management Service"]
 
-    K --> L[Real-Time Dashboard]
-    I --> M[(MySQL Database)]
-    L --> N[Security Monitoring Interface]
+    I --> J["Evidence Preservation Service"]
+    I --> K["Alert and Notification Service"]
+
+    K --> L["Real-Time Monitoring Dashboard"]
+
+    I --> M[("MySQL Database")]
+    J --> M
+
+    L --> N["Security Analytics and Visualization"]
 ```
 
-### Core Microservices
+### Microservices Architecture
 
-| Service | Responsibility |
+| Microservice | Primary Responsibility |
 |---|---|
-| API Gateway | Receives and manages incoming application traffic. |
-| Event Service | Processes and distributes security-related events. |
-| Signature Detection | Identifies known attack patterns and malicious input signatures. |
-| Behavior Analysis | Examines suspicious activity and abnormal behavior. |
-| Cross-Layer Correlation | Correlates related events generated across different detection layers. |
-| Threat Scoring | Calculates threat scores and determines severity levels. |
-| Incident Management | Creates, tracks, and manages security incidents. |
-| Evidence Preservation | Maintains relevant security evidence for investigation. |
-| Alert Service | Processes security alerts and notifications. |
-| Dashboard | Provides centralized security monitoring and visualization. |
+| API Gateway | Entry point for incoming application requests and traffic management. |
+| Event Service | Event ingestion, processing, and distribution. |
+| Signature Detection | Detection of known attack patterns and malicious input signatures. |
+| Behavior Analysis | Identification of abnormal application activities and suspicious behavioral patterns. |
+| Cross-Layer Correlation | Correlation of security findings across independent detection services. |
+| Threat Scoring | Threat assessment, severity classification, and prioritization. |
+| Incident Management | Creation, tracking, and lifecycle management of security incidents. |
+| Evidence Preservation | Retention of relevant security evidence for investigation. |
+| Alert Service | Security alert processing and notification management. |
+| Dashboard | Centralized security monitoring and real-time visualization. |
 
 ---
 
-## 🔍 Key Features
+## Key Features
 
 ### 1. Multi-Layer Threat Detection
 
-The system uses multiple detection mechanisms to identify different categories of cyber threats.
+Sentinel-IDS combines multiple detection mechanisms to identify suspicious activities across application and network-facing components.
 
 Supported detection categories include:
 
-- SQL Injection
-- Cross-Site Scripting (XSS)
-- Path Traversal
-- Command Injection
-- Suspicious application behavior
+- **SQL Injection:** Identification of suspicious database query manipulation patterns.
+- **Cross-Site Scripting (XSS):** Detection of potentially malicious script injection attempts.
+- **Path Traversal:** Identification of suspicious directory and file access patterns.
+- **Command Injection:** Detection of potentially dangerous command-related input patterns.
+- **Behavioral Anomalies:** Identification of unusual application activities.
 
 ### 2. Cross-Layer Event Correlation
 
-One of the central technical components of Sentinel-IDS is its cross-layer event correlation mechanism.
+The Cross-Layer Correlation Engine is a central component of Sentinel-IDS.
 
-Instead of evaluating every security event independently, the system correlates related events generated by different detection services.
+Rather than treating every detection independently, the engine evaluates related security findings from different detection services.
 
-This helps identify suspicious activity patterns that may not be sufficiently represented by an individual detection result.
+Correlation can consider:
+
+- Event relationships and timestamps.
+- Source identifiers and request context.
+- Detection categories.
+- Repeated suspicious activities.
+- Severity and confidence of individual findings.
+
+This approach helps identify potentially coordinated security activities and provides additional context for incident investigation.
 
 ### 3. Adaptive Threat Scoring
 
-Sentinel-IDS incorporates a threat assessment mechanism that evaluates detected security activities and assigns threat scores.
+The Threat Scoring Service evaluates security findings and assigns threat scores based on relevant detection information.
 
-The assessment supports:
+The scoring mechanism supports:
 
-- Threat severity classification.
-- Correlation-based threat assessment.
-- Prioritization of security incidents.
-- Identification of potentially critical activities.
+- Severity classification.
+- Detection confidence assessment.
+- Correlation-based risk evaluation.
+- Incident prioritization.
+- Identification of high-risk security activities.
 
-### 4. Evidence Preservation
+Threat scores are intended to support security analysts in prioritizing investigations rather than independently establishing that an attack has occurred.
 
-The system includes an evidence-preservation component designed to retain relevant information associated with detected security incidents.
+### 4. Digital Evidence Preservation
 
-This supports:
+Sentinel-IDS incorporates an evidence-preservation mechanism to maintain relevant information associated with security incidents.
 
-- Security investigation.
-- Incident analysis.
-- Threat activity tracking.
-- Historical security review.
+Evidence may include:
 
-### 5. Event-Driven Processing
+- Event identifiers.
+- Request metadata.
+- Detection results.
+- Event timestamps.
+- Correlation information.
+- Threat assessment results.
+- Incident references.
 
-Redis-based event processing enables communication between independent microservices.
+Evidence retention supports historical analysis, incident investigation, and security auditing.
 
-The architecture uses Redis Streams and consumer groups to distribute security events across processing services.
+### 5. Event-Driven Processing with Redis Streams
+
+Redis Streams provides the communication infrastructure between independent microservices.
+
+Key architectural capabilities include:
+
+- Asynchronous event processing.
+- Stream-based event distribution.
+- Consumer group support.
+- Independent service execution.
+- Improved processing scalability.
+- Decoupled service communication.
 
 ### 6. Real-Time Security Monitoring
 
-The centralized dashboard provides visibility into security incidents and system activity.
+The monitoring dashboard provides centralized visibility into security events and incidents.
 
-The monitoring architecture uses Socket.IO for real-time event communication.
+Using Socket.IO, the platform supports real-time communication between backend services and the frontend monitoring interface.
+
+Dashboard capabilities include:
+
+- Security event monitoring.
+- Incident visualization.
+- Threat severity monitoring.
+- Detection activity tracking.
+- Security alert updates.
+- Historical incident visibility.
 
 ### 7. Centralized Incident Management
 
-Security findings are processed into incidents and stored using MySQL, enabling centralized incident tracking and investigation.
+The Incident Management Service consolidates security findings into manageable incidents.
+
+It provides a centralized foundation for:
+
+- Incident creation.
+- Incident classification.
+- Threat prioritization.
+- Incident status tracking.
+- Evidence association.
+- Historical investigation.
 
 ---
 
-## 🧰 Technology Stack
+## Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Backend | Node.js, Express.js |
-| Frontend | Next.js, React.js |
+| Backend Runtime | Node.js |
+| Backend Framework | Express.js |
+| Frontend Framework | Next.js, React.js |
 | Programming Language | JavaScript |
-| Event Processing | Redis, Redis Streams |
+| Event Streaming | Redis, Redis Streams |
 | Database | MySQL |
 | Real-Time Communication | Socket.IO |
 | Architecture | Distributed Microservices |
@@ -151,7 +200,9 @@ Security findings are processed into incidents and stored using MySQL, enabling 
 
 ---
 
-## 📂 Project Structure
+## Project Structure
+
+The following represents the proposed logical organization of the Sentinel-IDS platform. Actual directory names should reflect the implemented repository.
 
 ```text
 sentinel-ids/
@@ -160,54 +211,60 @@ sentinel-ids/
 │   └── API Gateway
 │
 ├── server/
-│   └── Core Backend Services
+│   └── Core Backend Configuration
 │
 ├── event-service/
-│   └── Event Processing
+│   └── Event Ingestion and Processing
 │
 ├── signature-service/
-│   └── Signature-Based Detection
+│   └── Signature-Based Threat Detection
 │
 ├── behavior-service/
 │   └── Behavioral Analysis
 │
 ├── cross-layer-correlation-service/
-│   └── Event Correlation
+│   └── Security Event Correlation
 │
 ├── threat-service/
-│   └── Threat Assessment and Scoring
+│   └── Adaptive Threat Scoring
 │
 ├── incident-service/
-│   └── Incident Management
+│   └── Incident Lifecycle Management
 │
 ├── evidence-preservation-service/
-│   └── Evidence Management
+│   └── Digital Evidence Management
 │
 ├── alert-service/
-│   └── Alert Processing
+│   └── Alert Processing and Notifications
 │
 ├── dashboard/
-│   └── Next.js Monitoring Dashboard
+│   └── Next.js Security Monitoring Dashboard
 │
+├── docs/
+│   ├── architecture.png
+│   ├── dashboard.png
+│   ├── incidents.png
+│   └── threat-monitoring.png
+│
+├── docker-compose.yml
+├── .gitignore
 └── README.md
 ```
 
-*Note: Adjust the directory names above to match the actual repository structure.*
-
 ---
 
-## ⚙️ Installation and Setup
+## Installation and Setup
 
 ### Prerequisites
 
-Install the following before running the project:
+Ensure the following technologies are installed:
 
-- Node.js
+- Node.js (LTS recommended)
 - npm
 - MySQL
 - Redis
-- Docker (optional, for containerized services)
 - Git
+- Docker (optional)
 
 ### 1. Clone the Repository
 
@@ -219,22 +276,26 @@ cd sentinel-ids
 
 ### 2. Install Dependencies
 
-Install dependencies separately inside each microservice directory.
+Install the required dependencies inside each service directory.
+
+Example:
 
 ```bash
 cd gateway
 npm install
 ```
 
-Repeat the installation process for the other services and dashboard.
+Repeat the process for the backend services and dashboard.
 
 ### 3. Configure Environment Variables
 
-Create the required `.env` files for individual services.
+Create environment configuration files for the individual services.
 
-Example configuration:
+Example `.env` configuration:
 
 ```env
+NODE_ENV=development
+
 PORT=4000
 
 MYSQL_HOST=localhost
@@ -245,17 +306,15 @@ MYSQL_DATABASE=sentinel_ids
 
 REDIS_HOST=localhost
 REDIS_PORT=6379
-
-NODE_ENV=development
 ```
 
-Configure additional environment variables according to each service's requirements.
+Configure service-specific environment variables according to the actual implementation.
 
-**Security:** Never commit actual credentials, database passwords, API keys, or production secrets to GitHub.
+**Important:** Never commit production credentials, database passwords, API keys, or sensitive configuration values to GitHub.
 
 ### 4. Start Redis
 
-If using Docker:
+Using Docker:
 
 ```bash
 docker run -d \
@@ -264,121 +323,204 @@ docker run -d \
   redis:7
 ```
 
-### 5. Start MySQL
+### 5. Configure MySQL
 
-Ensure that your MySQL server is running and the required database and tables have been configured.
+Start the MySQL server and create the required database.
 
-### 6. Start Microservices
+```sql
+CREATE DATABASE sentinel_ids;
+```
 
-Run each service using its configured npm development script.
+Configure the database schema according to the implemented backend services.
+
+### 6. Start Backend Services
+
+Navigate to each microservice directory and execute its configured development command.
 
 ```bash
 npm run dev
 ```
+
+Ensure Redis and MySQL are available before starting services that depend on them.
 
 ### 7. Start the Dashboard
 
 ```bash
 cd dashboard
+
 npm install
+
 npm run dev
 ```
 
-Open the local dashboard URL displayed in the terminal.
+Open the dashboard using the local URL displayed in the terminal.
 
 ---
 
-## 🧪 Security Testing
+## Security Testing and Evaluation
 
-Sentinel-IDS can be evaluated using controlled security testing scenarios.
+Sentinel-IDS can be evaluated through controlled security testing scenarios in an authorized environment.
 
-| Attack Category | Example Test |
+| Test Category | Example Test Scenario |
 |---|---|
-| SQL Injection | `' OR 1=1 --` |
-| Cross-Site Scripting | `<script>alert(1)</script>` |
-| Path Traversal | `../../etc/passwd` |
-| Command Injection | Controlled command-injection payloads |
+| SQL Injection | Identification of suspicious SQL manipulation patterns. |
+| Cross-Site Scripting | Detection of potentially malicious script inputs. |
+| Path Traversal | Identification of suspicious file path manipulation. |
+| Command Injection | Detection of potentially dangerous command-related inputs. |
+| Behavioral Analysis | Identification of unusual request patterns. |
+| Event Correlation | Correlation of related findings from multiple detection services. |
+| Threat Scoring | Validation of severity and risk classification. |
+| Incident Management | Verification of incident creation and lifecycle tracking. |
 
-The detection pipeline processes incoming traffic, evaluates suspicious patterns, and generates security findings for further assessment.
+Testing should only be performed against systems you own or have explicit authorization to assess.
 
-**Testing should only be performed against systems you own or have explicit authorization to assess.**
+### Evaluation Metrics
 
----
+The following metrics can be used to evaluate the detection pipeline:
 
-## 🎯 Research and Technical Innovation
-
-Sentinel-IDS explores the following technical areas:
-
-1. Distributed microservices-based intrusion detection.
-2. Event-driven security monitoring.
-3. Multi-layer threat detection and analysis.
-4. Cross-layer correlation of security events.
-5. Adaptive threat assessment.
-6. Evidence preservation for security incident investigation.
-7. Centralized real-time security monitoring.
-
-The research focus is on improving the identification and assessment of related security activities through coordinated analysis across independent detection layers.
+- **Detection Rate:** Percentage of test threats successfully identified.
+- **Precision:** Percentage of generated detections that are valid.
+- **Recall:** Percentage of actual test threats successfully detected.
+- **False Positive Rate:** Percentage of legitimate activities incorrectly classified as suspicious.
+- **Event Processing Latency:** Time required to process incoming security events.
+- **Correlation Accuracy:** Effectiveness of identifying relationships between security findings.
+- **Incident Generation Time:** Time required to transform relevant findings into incidents.
 
 ---
 
-## 🔮 Future Enhancements
+## Research and Technical Contributions
 
-Potential future development directions include:
+Sentinel-IDS explores the integration of distributed computing and intelligent security monitoring.
 
+Its primary technical contributions include:
+
+1. **Distributed Security Architecture:** Independent microservices for specialized detection and security operations.
+2. **Event-Driven Processing:** Redis Streams-based asynchronous communication between security components.
+3. **Multi-Layer Detection:** Combination of signature-based and behavioral threat analysis.
+4. **Cross-Layer Correlation:** Relationship analysis across independent security detection services.
+5. **Adaptive Threat Assessment:** Context-aware security scoring and incident prioritization.
+6. **Evidence Preservation:** Retention of relevant security information for incident investigation.
+7. **Real-Time Monitoring:** Centralized security visibility through a live monitoring dashboard.
+
+The central research objective is to improve the identification and contextual assessment of suspicious activities through coordinated analysis across multiple independent detection layers.
+
+---
+
+## Future Enhancements
+
+Sentinel-IDS can be extended through the following research and development directions:
+
+### Artificial Intelligence and Machine Learning
 - Machine-learning-based anomaly detection.
-- Advanced behavioral profiling.
-- Threat intelligence integration.
-- Automated incident response.
-- Improved false-positive reduction.
-- Advanced security analytics.
-- Distributed deployment and scalability improvements.
-- Enhanced forensic evidence analysis.
+- Intelligent behavioral profiling.
+- Historical event pattern analysis.
+- False-positive reduction using adaptive detection models.
+
+### Advanced Threat Intelligence
+- Integration with external threat intelligence feeds.
+- IP reputation analysis.
+- Known malicious indicator identification.
+- Threat intelligence enrichment.
+
+### Automated Incident Response
+- Configurable response workflows.
+- Automated incident prioritization.
+- Security notification integrations.
+- Analyst approval-based response mechanisms.
+
+### Advanced Security Analytics
+- Historical attack pattern visualization.
+- Advanced incident relationship graphs.
+- Detection performance analytics.
+- Threat trend analysis.
+
+### Scalability and Reliability
+- Distributed service deployment.
+- Docker Compose-based orchestration.
+- Kubernetes integration.
+- Redis consumer recovery and retry mechanisms.
+- Improved service health monitoring.
+- Horizontal scaling of event-processing services.
+
+### Forensic Capabilities
+- Tamper-evident evidence storage.
+- Evidence integrity verification.
+- Improved incident timelines.
+- Structured forensic investigation reports.
 
 ---
 
-## 📸 Screenshots
+## Screenshots and Demonstrations
 
-Add screenshots of your actual dashboard and system execution here.
+Add actual screenshots of the implemented platform to demonstrate its functionality.
+
+Recommended screenshots:
+
+| Screenshot | Description |
+|---|---|
+| Architecture | Overall microservices architecture. |
+| Dashboard | Main security monitoring interface. |
+| Threat Monitoring | Threat scores and detection activity. |
+| Incident Management | Security incident tracking interface. |
+| Event Analysis | Security event processing and correlation. |
+
+Suggested documentation directory:
 
 ```text
 docs/
 ├── architecture.png
 ├── dashboard.png
+├── threat-monitoring.png
 ├── incidents.png
-└── threat-monitoring.png
+└── event-analysis.png
 ```
 
 ---
 
-## 🎓 Project Information
+## Project Information
 
-**Project:** Sentinel-IDS  
-**Category:** Cybersecurity / Intrusion Detection System  
-**Architecture:** Event-Driven Microservices  
-**Domain:** Network Security and Threat Detection  
-**Purpose:** Security Research and Development
+| Attribute | Details |
+|---|---|
+| Project Name | Sentinel-IDS |
+| Full Name | Intelligent Event-Driven Intrusion Detection and Security Monitoring System |
+| Domain | Cybersecurity |
+| Category | Intrusion Detection and Security Monitoring |
+| Architecture | Event-Driven Distributed Microservices |
+| Backend | Node.js, Express.js |
+| Frontend | Next.js, React.js |
+| Event Processing | Redis Streams |
+| Database | MySQL |
+| Real-Time Communication | Socket.IO |
+| Primary Objective | Multi-layer threat detection and security event correlation |
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
-Contributions, suggestions, and technical improvements are welcome.
+Contributions, technical suggestions, and improvements are welcome.
 
 1. Fork the repository.
-2. Create a feature branch.
+2. Create a new feature branch.
 3. Implement your changes.
-4. Submit a pull request.
+4. Test the modifications.
+5. Submit a pull request.
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
-Sentinel-IDS is developed for educational, research, and authorized security-testing purposes.
+Sentinel-IDS is developed for educational, research, and authorized cybersecurity testing purposes.
 
-The system is a security monitoring and threat detection research project and should not be considered a replacement for a professionally validated enterprise security solution.
+It is intended as a security monitoring and intrusion detection research platform. It has not been independently validated as an enterprise-grade security solution and should not replace professionally tested security infrastructure.
+
+All security testing must be conducted in environments where explicit authorization has been granted.
 
 ---
 
+## License
 
+Add an appropriate open-source license to the repository if you intend to distribute or permit reuse of the project.
 
-**Built with a focus on distributed security monitoring, intelligent threat detection, and cross-layer security analysis.**
+---
+
+**Sentinel-IDS — Intelligent Security Monitoring Through Distributed Event Processing, Multi-Layer Threat Detection, and Cross-Layer Security Correlation.**
